@@ -6,7 +6,8 @@ import { RouterProvider } from "react-router/dom";
 import router from './Router/Router';
 import Authprovider from './context/Authprovider';
 import { Toaster } from 'react-hot-toast';
-
+import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick-theme.css";
 
 
 createRoot(document.getElementById('root')).render(
