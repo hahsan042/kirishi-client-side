@@ -51,6 +51,7 @@ import useProduct from "../../Hook/useProducts";
 import { Authcontext } from "../../context/Authcontext";
 import toast from "react-hot-toast";
 import axios from "axios";
+import LoadingScreen from "../Loading/LoadingScreen";
 
 const CropDetails = () => {
   const { products, loading, error } = useProduct();
@@ -73,7 +74,8 @@ const CropDetails = () => {
     }
   }, [products, id]);
 
-  if (loading) return <div className="text-center mt-20">Loading...</div>;
+
+  if (loading) return   <LoadingScreen></LoadingScreen>
   if (error) return <div className="text-red-500 text-center mt-20">{error}</div>;
   if (!crop) return <div className="text-center mt-20">Crop not found</div>;
 

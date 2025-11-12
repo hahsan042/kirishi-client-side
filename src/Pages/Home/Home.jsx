@@ -8,6 +8,7 @@ import AgroNews from '../../Component/AgroNews';
 import FeaturedFarmers from '../../Component/FeaturedFarmers';
 import WhyChooseUs from '../../Component/WhyChooseUs';
 import useLatestCrops from '../../Hook/useLatestCrops';
+import LoadingScreen from '../Loading/LoadingScreen';
 
 
 const Home = () => {
@@ -15,6 +16,7 @@ const Home = () => {
   const data=useLatestCrops()
   const crops=data.products
   console.log(crops);
+ 
   
     return (
         <div>
@@ -24,15 +26,15 @@ const Home = () => {
         
         <div className="grid gap-6 md:grid-cols-3">
           {crops.map(crop => (
-            <div key={crop._id} className="bg-white shadow-md rounded-xl overflow-hidden hover:shadow-lg transition">
+            <Link  to={`/cropdetails/${crop._id}`} key={crop._id} className="bg-white shadow-md rounded-xl overflow-hidden hover:shadow-lg transition">
               <img src={crop.image} alt={crop.name} className="h-48 w-full object-cover" />
               <div className="p-4">
                 <h3 className="text-xl font-semibold">{crop.name}</h3>
                 <p className="text-gray-600">{crop.type}</p>
-                <p className="text-green-600 font-bold">৳ {crop.pricePerUnit} / {crop.unit}</p>
+                <p className="text-green-600 font-bold">{crop.pricePerUnit} tk / {crop.unit}</p>
                 <p className="text-sm text-gray-500 mt-1">{crop.location}</p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 

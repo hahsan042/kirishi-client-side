@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { Authcontext } from "../../context/Authcontext";
 import axios from "axios";
 import toast from "react-hot-toast";
+import LoadingScreen from "../Loading/LoadingScreen";
 
 const Myposts = () => {
   const { user } = useContext(Authcontext);
@@ -68,7 +69,7 @@ const Myposts = () => {
     }
   };
 
-  if (loading) return <div className="text-center mt-20">Loading...</div>;
+  if (loading) return   <LoadingScreen></LoadingScreen>
 
   return (
     <div className="max-w-6xl mx-auto p-6">
@@ -91,7 +92,7 @@ const Myposts = () => {
               {crops.map(crop => (
                 <tr key={crop._id}>
                   <td className="border px-4 py-2">{crop.name}</td>
-                  <td className="border px-4 py-2">{crop.pricePerUnit} ৳ / {crop.unit}</td>
+                  <td className="border px-4 py-2">{crop.pricePerUnit} tk/ {crop.unit}</td>
                   <td className="border px-4 py-2">{crop.quantity} {crop.unit}</td>
                   <td className="border px-4 py-2">{crop.location}</td>
                   <td className="border px-4 py-2 flex gap-2">

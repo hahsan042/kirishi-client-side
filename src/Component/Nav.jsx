@@ -50,6 +50,7 @@ const Nav = () => {
         {user && (
           <div className="dropdown dropdown-end">
             <label tabIndex={0} className="btn btn-ghost flex items-center gap-2">
+                <span className="font-semibold">{user.displayName || "User"}</span>
               <div className="w-10 h-10 rounded-full overflow-hidden">
                 <img
                   src={user.photoURL || "https://via.placeholder.com/40"}
@@ -57,7 +58,7 @@ const Nav = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="font-semibold">{user.displayName || "User"}</span>
+            
             </label>
             <ul
               tabIndex={0}
@@ -80,6 +81,7 @@ const Nav = () => {
             className="flex items-center gap-2 cursor-pointer"
             onClick={() => setIsOpen(!isOpen)}
           >
+             <span className="font-semibold text-white">{user.displayName || "User"}</span>
             <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white">
               <img
                 src={user.photoURL || "https://via.placeholder.com/40"}
@@ -87,7 +89,7 @@ const Nav = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="font-semibold text-white">{user.displayName || "User"}</span>
+           
           </div>
         ) : (
           <button
