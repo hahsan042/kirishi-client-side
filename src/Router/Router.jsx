@@ -12,6 +12,9 @@ import UpdateProfile from '../Pages/Profile/UpdateProfile';
 import NotFound from '../Pages/ErrorPage/NotFound';
 import PrivateRoute from './PrivateRoute';
 import ForgetPassword from '../Pages/Auth/ForgetPassword';
+import DashbordLayout from '../Pages/DahsBord/DashbordLayout';
+
+import Statistics from '../Pages/DahsBord/Statistics';
 
 
 
@@ -38,7 +41,35 @@ const router = createBrowserRouter([
       
       
     ],
+   
   },
+  // {
+  //     path: '/dashboard',
+  //   element: <DashbordLayout />,
+  //   errorElement: <NotFound></NotFound>,
+  //   children: [
+  //     {index: true , element: <Myposts></Myposts>},
+  //      { path: 'addcrop', element: <PrivateRoute><AddCrop /> </PrivateRoute> },
+
+  //   ],
+  // },
+  {
+  path: '/dashboard',
+  element: (
+    <PrivateRoute>
+      <DashbordLayout />
+    </PrivateRoute>
+  ),
+  errorElement: <NotFound />,
+  children: [
+    { index: true, element: <Statistics /> },
+    { path: 'addcrop', element: <AddCrop /> },
+      { path: 'myinterests', element: <PrivateRoute> <MyInterests /> </PrivateRoute> },
+       { path: 'myposts', element: <PrivateRoute><Myposts /> </PrivateRoute>},
+        { path: 'updateprofile', element: <PrivateRoute><UpdateProfile /> </PrivateRoute>},
+  ],
+},
+
 ]);
 
 export default router;

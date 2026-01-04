@@ -22,7 +22,7 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 ">
       <div className="container mx-auto px-4 text-center">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
@@ -43,7 +43,7 @@ const WhyChooseUs = () => {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="p-8 bg-green-50 rounded-2xl shadow-md hover:shadow-xl transition"
+              className="p-8 bg-green-100 rounded-2xl shadow-md hover:shadow-xl transition"
             >
               <div className="flex justify-center">{item.icon}</div>
               <h3 className="text-xl font-semibold mb-2">{item.title}</h3>

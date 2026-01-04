@@ -17,7 +17,7 @@ const Nav = () => {
     <div className="navbar bg-green-900 text-white font-bold shadow-sm px-4 relative">
       {/* Logo */}
       <div className="navbar-start flex items-center gap-2">
-        <NavLink className="btn btn-ghost text-xl" to="/">
+        <NavLink className=" text-xl" to="/">
           Krishi🌱Link
         </NavLink>
       </div>
@@ -49,7 +49,7 @@ const Nav = () => {
 
         {user && (
           <div className="dropdown dropdown-end">
-            <label tabIndex={0} className="btn btn-ghost flex items-center gap-2">
+            <label tabIndex={0} className=" flex items-center gap-2">
                 <span className="font-semibold">{user.displayName || "User"}</span>
               <div className="w-10 h-10 rounded-full overflow-hidden">
                 <img
@@ -64,8 +64,11 @@ const Nav = () => {
               tabIndex={0}
               className="dropdown-content menu p-2 shadow bg-green-900 rounded-box w-40 text-white"
             >
-              <li><NavLink to="/updateprofile">Update Profile</NavLink></li>
+              {/* <li><NavLink to="/updateprofile">Update Profile</NavLink></li> */}
+              <li><NavLink to="/dashboard">Dashboard</NavLink></li>
               <li><button onClick={handleLogout}>Logout</button></li>
+              
+              
             </ul>
           </div>
         )}
@@ -93,7 +96,7 @@ const Nav = () => {
           </div>
         ) : (
           <button
-            className="btn btn-ghost text-white text-xl"
+            className=" text-white text-xl"
             onClick={() => setIsOpen(!isOpen)}
           >
             <svg
@@ -115,11 +118,12 @@ const Nav = () => {
             <li><NavLink to="/allcrops" onClick={() => setIsOpen(false)}>All Crops</NavLink></li>
             {user && (
               <>
-                <li><NavLink to="/addcrop" onClick={() => setIsOpen(false)}>Add Crop</NavLink></li>
+                {/* <li><NavLink to="/addcrop" onClick={() => setIsOpen(false)}>Add Crop</NavLink></li>
                 <li><NavLink to="/myposts" onClick={() => setIsOpen(false)}>My Posts</NavLink></li>
                 <li><NavLink to="/myinterests" onClick={() => setIsOpen(false)}>My Interests</NavLink></li>
                 <li><NavLink to="/updateprofile" onClick={() => setIsOpen(false)}>Update Profile</NavLink></li>
-                <li><button onClick={handleLogout}>Logout</button></li>
+                <li><button onClick={handleLogout}>Logout</button></li> */}
+                    <li><NavLink to="/dashboard">Dashboard</NavLink></li>
               </>
             )}
             {!user && (

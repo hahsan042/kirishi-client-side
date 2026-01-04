@@ -7,7 +7,7 @@ import Nav from '../Component/Nav';
 const Mainlayout = () => {
     return (
       <div className='flex flex-col min-h-screen'>
-          <Nav></Nav>
+       <div className="sticky top-0 z-50">   <Nav></Nav></div>
         <div className=' flex-1'> 
             <Outlet></Outlet>
         </div>

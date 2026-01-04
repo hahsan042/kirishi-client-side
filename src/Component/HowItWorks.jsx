@@ -26,14 +26,14 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="py-16 bg-green-50">
+    <section className="py-16">
       <h2 className="text-3xl font-bold text-center text-green-700 mb-10">🌱 How It Works</h2>
 
       <div className="grid gap-8 md:grid-cols-4 px-6 md:px-20 text-center">
         {steps.map((step, index) => (
-          <div key={index} className="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+          <div key={index} className="bg-green-100 p-6 rounded-2xl shadow-md hover:shadow-lg transition">
             {step.icon}
-            <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+            <h3 className="text-xl font-semibold mb-2  text-green-700">{step.title}</h3>
             <p className="text-gray-600 text-sm">{step.description}</p>
           </div>
         ))}
